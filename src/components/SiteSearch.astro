@@ -389,6 +389,17 @@ const noHitTail = tracked
       submit();
     });
 
+    // Клик (или касание) по подсказке из списка — самый частый способ найти
+    // статью, но ссылка уводит со страницы мимо submit(), и до 30.11.2026 такой
+    // поиск вообще не попадал в Метрику. Запрос берём из строки: в момент клика
+    // она ещё не очищена.
+    list.addEventListener('click', (e) => {
+      const el = e.target;
+      if (!(el instanceof Element) || !el.closest('a')) return;
+      const query = input.value.trim();
+      if (query) reportHit(query);
+    });
+
     // Клик мимо — прячем список, но текст в строке не трогаем.
     document.addEventListener('click', (e) => {
       const el = e.target;
