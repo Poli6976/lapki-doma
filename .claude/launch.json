@@ -2,10 +2,22 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "lapki-doma-dev",
+      "name": "lapki-doma-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["run", "preview", "--", "--port", "4330"],
+      "port": 4330
+    },
+    {
+      "name": "lapki-doma-dev",
+      "runtimeExecutable": "D:\\Рабочий стол\\lapki-doma\\продвижение\\.claude\\dev.bat",
+      "runtimeArgs": [],
       "port": 4321
+    },
+    {
+      "name": "rasti-doma-dev",
+      "runtimeExecutable": "D:\\Рабочий стол\\lapki-doma\\продвижение\\.claude\\dev-rasti.bat",
+      "runtimeArgs": [],
+      "port": 4322
     }
   ]
 }
